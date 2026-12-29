@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidGeneratedContent(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.toolType in ['SCRIPT', 'HASHTAGS', 'IDEAS', 'DESCRIPTION'] &&
+        data.platform in ['TIKTOK', 'YOUTUBE_SHORTS', 'INSTAGRAM_REELS', 'BOTH'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 300 &&
+        data.output is string && data.output.size() >= 1 && data.output.size() <= 12000 &&
+        (!('tone' in data) || (data.tone is string && data.tone.size() <= 60)) &&
+        data.favorite is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPlannedPost(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.platform in ['TIKTOK', 'YOUTUBE_SHORTS', 'INSTAGRAM_REELS'] &&
+        data.scheduledDate is string && data.scheduledDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        (!('scheduledTime' in data) || (data.scheduledTime is string && data.scheduledTime.matches('^\\d{2}:\\d{2}$'))) &&
+        data.status in ['IDEA', 'SCRIPTED', 'FILMING', 'PUBLISHED'] &&
+        data.notes is string && data.notes.size() <= 4000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId}/contents/{contentId} {
+      allow get: if isOwner(userId) && isValidId(contentId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(contentId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'toolType', 'platform', 'title', 'topic', 'output', 'favorite', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'toolType', 'platform', 'title', 'topic', 'output', 'tone', 'favorite', 'createdAt', 'updatedAt']) &&
+        isValidGeneratedContent(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(contentId) &&
+        isValidGeneratedContent(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'output', 'tone', 'favorite', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(contentId);
+    }
+
+    match /users/{userId}/plannedPosts/{postId} {
+      allow get: if isOwner(userId) && isValidId(postId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(postId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'title', 'platform', 'scheduledDate', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'platform', 'scheduledDate', 'scheduledTime', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+        isValidPlannedPost(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(postId) &&
+        isValidPlannedPost(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'platform', 'scheduledDate', 'scheduledTime', 'status', 'notes', 'updatedAt'])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(postId);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<resources>
+    <string name="app_name">TrendBoost AI</string>
+    <string name="tagline">Create. Grow. Go Viral.</string>
+    <string name="auth_badge">PROPULSÉ PAR GEMINI IA</string>
+    <string name="auth_hero_title">Transformez vos idées en vidéos virales</string>
+    <string name="auth_hero_subtitle">Scripts TikTok &amp; Shorts, hashtags optimisés, idées tendance et planificateur éditorial — tout en un seul studio IA.</string>
+    <string name="auth_try_free">Essayer gratuitement</string>
+    <string name="auth_sign_in_google">Continuer avec Google</string>
+    <string name="auth_sign_in_google_optional">Continuer avec Google (optionnel)</string>
+    <string name="auth_tab_login">Connexion</string>
+    <string name="auth_tab_signup">Inscription</string>
+    <string name="auth_login_subtitle">Retrouvez vos scripts, votre historique et votre calendrier de publication.</string>
+    <string name="auth_signup_subtitle">Créez votre compte gratuit en un clic avec Google. Aucune carte bancaire requise.</string>
+    <string name="auth_free_note">Offre gratuite incluse • Aucun paiement requis</string>
+    <string name="auth_demo_free_note">Mode Démo sans compte • Aucun téléphone ni paiement requis</string>
+    <string name="auth_explore_pricing">Voir les offres</string>
+    <string name="auth_back_landing">Retour à l\'accueil</string>
+    <string name="demo_mode_label">Mode Démo</string>
+    <string name="demo_mode_badge">MODE DÉMO</string>
+
+    <string name="nav_dashboard">Accueil</string>
+    <string name="nav_tools">Outils IA</string>
+    <string name="nav_planner">Planning</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_pricing">Tarifs</string>
+
+    <string name="tool_script">Script Vidéo</string>
+    <string name="tool_hashtags">Hashtags</string>
+    <string name="tool_ideas">Idées Virales</string>
+    <string name="tool_description">Description</string>
+
+    <string name="action_generate">Générer avec l\'IA</string>
+    <string name="action_generating">Génération en cours…</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_copied">Copié dans le presse-papiers</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_saved">Enregistré dans l\'historique</string>
+    <string name="action_plan">Planifier</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_sign_out">Déconnexion</string>
+    <string name="action_retry">Réessayer</string>
+</resources>

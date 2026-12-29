@@ -1,0 +1,6 @@
+{
+  "name": "TrendBoost AI",
+  "description": "Create. Grow. Go Viral. Plateforme IA SaaS pour créateurs TikTok et YouTube Shorts : générateurs de scripts, hashtags, idées virales, descriptions et planificateur de contenu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

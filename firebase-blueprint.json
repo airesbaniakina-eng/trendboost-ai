@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "GeneratedContent": {
+      "title": "GeneratedContent",
+      "description": "Contenu généré par Gemini IA (script, hashtags, idées virales ou description) sauvegardé par l'utilisateur.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire."
+        },
+        "toolType": {
+          "type": "string",
+          "enum": ["SCRIPT", "HASHTAGS", "IDEAS", "DESCRIPTION"],
+          "description": "Type d'outil IA utilisé."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["TIKTOK", "YOUTUBE_SHORTS", "INSTAGRAM_REELS", "BOTH"],
+          "description": "Plateforme cible."
+        },
+        "title": {
+          "type": "string",
+          "description": "Titre court du contenu généré."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Sujet ou prompt initial saisi par le créateur."
+        },
+        "output": {
+          "type": "string",
+          "description": "Texte complet généré par Gemini."
+        },
+        "tone": {
+          "type": "string",
+          "description": "Ton éditorial choisi (optionnel)."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Indique si le contenu est mis en favori."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "toolType", "platform", "title", "topic", "output", "favorite", "createdAt", "updatedAt"]
+    },
+    "PlannedPost": {
+      "title": "PlannedPost",
+      "description": "Publication planifiée dans le calendrier éditorial social media.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire."
+        },
+        "title": {
+          "type": "string",
+          "description": "Titre de la vidéo ou publication."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["TIKTOK", "YOUTUBE_SHORTS", "INSTAGRAM_REELS"],
+          "description": "Réseau social cible."
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Date prévue au format YYYY-MM-DD."
+        },
+        "scheduledTime": {
+          "type": "string",
+          "description": "Heure prévue au format HH:mm (optionnel)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["IDEA", "SCRIPTED", "FILMING", "PUBLISHED"],
+          "description": "Statut de production de la publication."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Script résumé, hook ou notes de tournage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "platform", "scheduledDate", "status", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/contents/{contentId}": {
+      "schema": {
+        "$ref": "#/entities/GeneratedContent"
+      },
+      "description": "Historique privé des contenus générés par Gemini IA pour chaque utilisateur."
+    },
+    "/users/{userId}/plannedPosts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/PlannedPost"
+      },
+      "description": "Publications planifiées dans le calendrier éditorial de chaque utilisateur."
+    }
+  }
+}
