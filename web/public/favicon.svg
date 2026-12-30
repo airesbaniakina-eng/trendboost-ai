@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tbGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="52%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#tbGrad)" />
+  <path
+    d="M36.5 11L17 35.5h13.5L27.5 53 47 28.5H33.5L36.5 11z"
+    fill="#F8FAFC"
+    stroke="#F8FAFC"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+</svg>
